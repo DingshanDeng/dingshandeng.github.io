@@ -4,11 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a personal academic website for Dingshan Deng (postdoctoral researcher at the University of Arizona), built with Jekyll and deployed to GitHub Pages at https://dingshandeng.github.io. It uses the [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) theme (`mint` skin).
+This is a personal academic website for Dingshan Deng (Frank Drake Fellow at the SETI Institute), built with Jekyll and deployed to GitHub Pages at https://dingshandeng.github.io. It uses the [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) theme (`mint` skin).
 
 ## Local Development
 
+Requires Homebrew Ruby 3.3 (`brew install ruby@3.3`); macOS system Ruby is too old and Ruby 4 breaks Liquid 4. Gems install into `vendor/bundle` (gitignored).
+
 ```bash
+export PATH=/opt/homebrew/opt/ruby@3.3/bin:$PATH
+
 # Install dependencies (first time)
 bundle install
 
@@ -36,7 +40,7 @@ The site auto-deploys to GitHub Pages on every push to `main` via `.github/workf
 **Content**:
 - `_pages/` — static pages (research, software, posts, photos); each has YAML front matter with `permalink`, `layout`, and `classes: wide`
 - `_posts/` — blog posts in `YYYY-MM-DD-title.md` format, auto-listed at `/posts/`
-- `assets/images/` — all images referenced in pages and the CV PDF
+- `assets/images/` — images, grouped by where they are used: `profile/` (avatar, portrait), `home/` (home page background and tiles), `research/` (paper-card figures), `software/` (software page figures and the DiskMINT logo), `photos/` (photo gallery). Avoid spaces in filenames.
 
 ## Custom CSS Components
 

@@ -25,7 +25,7 @@
 
 .paper-card__inner {
   display: grid;
-  grid-template-columns: 1fr 1.2fr; /* media | body */
+  grid-template-columns: 1fr; /* full-width image above the text */
   gap: 1.25rem;
   align-items: start;
 }
@@ -71,13 +71,6 @@ section.paper-card {
   margin-bottom: 2.5rem; /* adjust to taste */
 }
 
-/* Responsive: stack media above text on narrow screens */
-@media (max-width: 800px) {
-  .paper-card__inner {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ===== Optional: bigger/wider variants ===== */
 
 /* 1) Wider within the normal content area (good default) */
@@ -97,4 +90,12 @@ section.paper-card {
   max-width: 1200px; /* keep text readable */
   margin: 0 auto;
   padding: 0 1rem;   /* small side padding */
+}
+/* Software page: centered project logo */
+.software-logo {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  margin: 1rem auto 1.5rem;
 }
