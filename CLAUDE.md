@@ -23,7 +23,7 @@ bundle exec jekyll serve --livereload
 bundle exec jekyll build
 ```
 
-The site auto-deploys to GitHub Pages on every push to `main` via `.github/workflows/jekyll.yml`.
+The site auto-deploys to GitHub Pages on every push to `main` via `.github/workflows/pages.yml`.
 
 ## Site Architecture
 
