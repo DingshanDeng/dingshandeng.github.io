@@ -1,0 +1,52 @@
+---
+// The Frank Drake Fellowship project sketch, recoloured for the dark background
+// (disk-model-sketch.png is the original white-background version).
+import { Image } from 'astro:assets';
+import sketch from '../assets/science/disk-model-sketch-dark.png';
+---
+
+<figure class="sketch scroll-zoom">
+  <div class="sketch__panel">
+    <Image
+      src={sketch}
+      alt="Illustration of a protoplanetary disk model with gas, dust, and ice. CO isotopologue emitting layers traced by ALMA sit above the ice line; insets show the physics of freeze-out, grain growth, settling, and drift, and the chemistry of ice mantles where CO converts to CO2 and is trapped in mixed CO–CO2–H2O ice that JWST detects in absorption."
+      width={1840}
+    />
+  </div>
+  <figcaption>
+    The model we are building: gas traced by ALMA’s CO isotopologue lines above the ice line, and icy solids below
+    it, whose mixed CO–CO<sub>2</sub>–H<sub>2</sub>O mantles JWST detects in absorption. Illustration not to scale.
+  </figcaption>
+</figure>
+
+<style>
+  .sketch {
+    margin: 0;
+  }
+
+  .sketch__panel {
+    position: relative;
+  }
+
+  /* soft glow behind the disk so it sits in the page rather than on it */
+  .sketch__panel::before {
+    content: "";
+    position: absolute;
+    inset: 15% 10%;
+    background: radial-gradient(closest-side, rgba(31, 181, 168, 0.18), transparent);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .sketch__panel :global(img) {
+    position: relative;
+    width: 100%;
+    mix-blend-mode: lighten; /* the image's black background lets the glow show through */
+  }
+
+  .sketch figcaption {
+    color: var(--text-faint);
+    font-size: 0.9375rem;
+    margin-top: 1rem;
+  }
+</style>

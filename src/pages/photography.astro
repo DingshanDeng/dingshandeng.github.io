@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import { photoChannels } from '../data/social';
+---
+
+<Base title="Photography" description="Bird, landscape, and night-sky photography by Dingshan Deng.">
+  <section class="section">
+    <div class="container">
+      <header class="section-intro" data-reveal>
+        <p class="eyebrow">Photography</p>
+        <h1 class="display">Birds, deserts,<br /><span class="gradient-text">and dark skies.</span></h1>
+        <p class="lede">
+          The Sonoran Desert is famous for its night skies, and it is also an oasis for birds that live in or pass
+          through it every year. These are some favorites from hiking, birding, and stargazing.
+        </p>
+      </header>
+
+      <PhotoGallery />
+
+      <p class="channels" data-reveal>
+        More on
+        {
+          photoChannels.map((c, i) => (
+            <>
+              <a class="link-arrow" href={c.href} target="_blank" rel="noopener">{c.label}</a>
+              {i < photoChannels.length - 1 ? ' ' : ''}
+            </>
+          ))
+        }
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .channels {
+    margin: 4rem 0 0;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    justify-content: center;
+  }
+</style>

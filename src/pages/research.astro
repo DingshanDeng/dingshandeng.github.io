@@ -1,0 +1,652 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import DrakeSketch from '../components/DrakeSketch.astro';
+import agePro3 from '../assets/research/age-pro-iii-dark.png';
+import ageProMgas from '../assets/research/agepro3-mgas-compare-dark.png';
+import ruLupMgas from '../assets/research/rulup-mgas-dark.png';
+import imLupMgas from '../assets/research/imlup-mgas-literature-dark.png';
+import ruLupAlma from '../assets/research/rulup-alma.png';
+import ruLup13co from '../assets/research/rulup-13co.png';
+import ruLupC18o from '../assets/research/rulup-c18o.png';
+import imLupAlma from '../assets/research/imlup-alma.png';
+import imLup13co from '../assets/research/imlup-13co.png';
+import imLupC18o from '../assets/research/imlup-c18o.png';
+import imLupModelB from '../assets/research/imlup-model-b-dark.png';
+
+const ruLupPanels = [
+  { src: ruLupAlma, box: 0.94, label: 'Dust', alt: 'RU Lup dust emission: a compact, nearly face-on disk with faint concentric rings.' },
+  { src: ruLup13co, box: 0.46 / 1.6, label: '<sup>13</sup>CO', alt: 'RU Lup 13CO emission: gas extending beyond the dust disk.' },
+  { src: ruLupC18o, box: 0.46 / 1.6, label: 'C<sup>18</sup>O', alt: 'RU Lup C18O emission, the faint gas tracer used to measure the mass.' },
+];
+const imLupPanels = [
+  { src: imLupAlma, box: 0.94, label: 'Dust', alt: 'IM Lup dust emission: an inclined disk with spiral arms and rings.' },
+  { src: imLup13co, box: 1.2 / 3.6, label: '<sup>13</sup>CO', alt: 'IM Lup 13CO emission: a gas disk much larger than the dust disk.' },
+  { src: imLupC18o, box: 1.2 / 3.6, label: 'C<sup>18</sup>O', alt: 'IM Lup C18O emission, the faint gas tracer used to measure the mass.' },
+];
+import { links, papers, drakeProject, awards, talks, videos } from '../data/research';
+---
+
+<Base
+  title="Research"
+  description="Research by Dingshan Deng: measuring the mass and composition of planet-forming disks with ALMA, JWST, and self-consistent thermochemical models.">
+  <section class="section">
+    <div class="container">
+      <header class="section-intro" data-reveal>
+        <p class="eyebrow">Research</p>
+        <h1 class="display">How do planets and their <span class="gradient-text">building materials</span> originate?</h1>
+        <p class="lede">
+          Protoplanetary disks of gas, dust, and ice are where planets form. Their physics and chemistry set the
+          starting conditions for planets and their atmospheres. We study them from raw telescope observations to
+          complex computational simulations.
+        </p>
+      </header>
+
+      <!-- Story 1: missing mass -->
+      <div class="chapter" id="missing-mass">
+        <div class="chapter__text" data-reveal>
+          <p class="chapter__num">01 — Disk masses</p>
+          <h2 class="chapter__title">Solving the missing-mass problem.</h2>
+          <p>
+            How much gas a disk holds decides how many planets, and what kinds, it can build. But the main component,
+            molecular hydrogen, is nearly invisible, so astronomers weigh disks with tracers. CO and its rarer
+            isotopologues are the most promising, yet for years they implied implausibly small disks — while
+            hydrogen-deuteride and dynamical measurements gave values up to ~100× higher.
+          </p>
+          <p>
+            My Ph.D. work tackled this tension: together with my collaborators, we built <strong>DiskMINT</strong>, a
+            thermochemical model that includes
+            isotope-selective photodissociation, grain-surface chemistry, and a self-consistent vertical structure.
+            With only a single optically thin CO isotopologue line, DiskMINT recovers gas masses that agree with
+            dynamical measurements — showing that a significant fraction of young disks hold enough material to build
+            planetary systems like our own.
+          </p>
+          <a class="link-arrow" href="/#software">See DiskMINT</a>
+        </div>
+        <div class="chapter__stat" data-reveal style="--reveal-delay: 0.15s">
+          <p class="chapter__big gradient-text">~100×</p>
+          <p class="chapter__caption">
+            CO-based gas masses can be up to ~100× higher than earlier estimates — measured from a single tracer,
+            without assuming CO depletion.
+          </p>
+        </div>
+      </div>
+
+      <div class="cases">
+        <article class="case" data-reveal>
+          <p class="case__label">RU Lup · Deng et al. 2023</p>
+          <h3 class="case__title">The first disk weighed with DiskMINT.</h3>
+          <p>
+            For RU Lup, we fit the whole picture at once: the spectral energy distribution, and the C<sup>18</sup>O line
+            profile and radial emission. The result is a gas mass of about 1×10<sup>−2</sup> M<sub>☉</sub>. Earlier
+            models without grain-surface chemistry (Miotello et al. 2017) match the same C<sup>18</sup>O luminosity with
+            several times less gas, so they underestimated how massive the disk is.
+          </p>
+          <figure class="obs">
+            <div class="obs__row">
+              {ruLupPanels.map((panel) => (
+                <div class="obs__panel">
+                  <Image src={panel.src} alt={panel.alt} width={560} />
+                  <span class="obs__label" set:html={panel.label} />
+                  {panel.box && <span class="obs__box" style={`--box: ${(panel.box * 100).toFixed(1)}%`} aria-hidden="true" />}
+                </div>
+              ))}
+            </div>
+            <figcaption>
+              RU Lup seen by ALMA: dust emission (left, zoomed in 3.5×) and two CO isotopologue lines that trace the
+              gas. The dashed boxes mark the area shown in the dust panel (outlined the same way). Data: DSHARP (Andrews et al. 2018) and ALMA project 2018.1.01201.S (Huang et al. 2020).
+            </figcaption>
+          </figure>
+          <figure class="figure-wide">
+            <div class="figure-wide__panel">
+              <Image
+                src={ruLupMgas}
+                alt="C18O 2–1 and 3–2 luminosity versus gas mass for RU Lup. The observed luminosity crosses the Miotello et al. 2017 models at low gas mass, while the DiskMINT models cross it at about 0.01 to 0.02 solar masses."
+                width={1489}
+              />
+            </div>
+            <figcaption>
+              C<sup>18</sup>O luminosity vs. gas mass for RU Lup. The white line is the observed luminosity; the
+              crosses are the DiskMINT best fits. The green band shows the models of Miotello et al. (2017), which
+              reach the observed luminosity at a lower gas mass. From <a href={papers.diskmint2023} target="_blank" rel="noopener">Deng et al. 2023</a>.
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="case" data-reveal>
+          <p class="case__label">IM Lup · Deng et al. 2025</p>
+          <h3 class="case__title">A massive disk that never lost its CO.</h3>
+          <p>
+            IM Lup is a large, massive disk, yet earlier thermochemical models could only reproduce its CO emission
+            with a gas mass of about 2×10<sup>−3</sup> M<sub>☉</sub>, or by assuming CO is depleted by up to 100×.
+            Fitting C<sup>18</sup>O alone, with no CO depletion, DiskMINT finds 0.02–0.08 M<sub>☉</sub> — consistent
+            with the mass measured from the disk’s rotation.
+          </p>
+          <figure class="obs">
+            <div class="obs__row">
+              {imLupPanels.map((panel) => (
+                <div class="obs__panel">
+                  <Image src={panel.src} alt={panel.alt} width={560} />
+                  <span class="obs__label" set:html={panel.label} />
+                  {panel.box && <span class="obs__box" style={`--box: ${(panel.box * 100).toFixed(1)}%`} aria-hidden="true" />}
+                </div>
+              ))}
+            </div>
+            <figcaption>
+              IM Lup seen by ALMA: dust emission with spiral arms and rings (left, zoomed in 3×), and two CO
+              isotopologue lines that trace the much larger gas disk. The dashed boxes mark the area shown in the dust panel (outlined the same way). Data: DSHARP (Andrews et al. 2018) and MAPS
+              (Öberg et al. 2021).
+            </figcaption>
+          </figure>
+          <figure class="figure-wide">
+            <div class="figure-wide__panel">
+              <Image
+                src={imLupMgas}
+                alt="Gas mass of IM Lup from different methods: 100 times the dust mass, dynamical measurements, and thermochemical models labeled with the CO depletion they require. The DiskMINT estimates fit C18O only without depletion and agree with the dynamical mass."
+                width={2080}
+              />
+            </div>
+            <figcaption>
+              The gas mass of IM Lup from different methods: 100× the dust mass, dynamical measurements, and
+              thermochemical models, labeled with the CO depletion each one needs. The DiskMINT models (stars) need
+              no depletion and agree with the dynamical mass. From <a href={papers.diskmint2025} target="_blank" rel="noopener">Deng et al. 2025</a>.
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <!-- Story 2: AGE-PRO and surveys -->
+      <div class="chapter chapter--stacked" id="age-pro">
+        <div class="chapter__text" data-reveal>
+          <p class="chapter__num">02 — Surveys</p>
+          <h2 class="chapter__title">From single disks to whole populations.</h2>
+          <p>
+            One disk tells you about one planetary system. To learn how disks evolve, you need many, at different ages.
+            The ALMA Large Program <strong>AGE-PRO</strong> (the ALMA Survey of Gas Evolution of PROtoplanetary Disks)
+            observed 30 disks around Sun-like stars in three star-forming regions — Ophiuchus, Lupus, and Upper
+            Scorpius — spanning roughly 1 to 6 million years. It was the first survey to trace how the <em>gas</em> in
+            these disks evolves, and its results fill a 12-paper focus issue of The Astrophysical
+            Journal.
+          </p>
+          <p>
+            As a co-I and data delegee, I led the work on the ten disks in Lupus. The challenge starts with the
+            data: the lines that trace gas mass, <sup>13</sup>CO and C<sup>18</sup>O, are faint, so every disk had to
+            be carefully calibrated and imaged before any mass could be measured. We self-calibrated each dataset,
+            combined observations taken with compact and extended antenna configurations, and imaged the faint lines
+            consistently across all three regions.
+          </p>
+          <p>
+            To make this work reproducible, the team released its data tools publicly, including <a href="https://doi.org/10.5281/zenodo.15360478" target="_blank" rel="noopener"><strong>AGEPRO_obs</strong></a>,
+            the Python module used to handle the survey’s ALMA data, led by Leon Trapman.
+          </p>
+        </div>
+
+        <figure class="figure-wide" data-reveal>
+          <div class="figure-wide__panel">
+            <Image
+              src={agePro3}
+              alt="Grid of ALMA images of the ten AGE-PRO disks in Lupus: dust continuum at 234 GHz and the 12CO, 13CO, and C18O J=2–1 lines for each disk."
+              width={1768}
+            />
+          </div>
+          <figcaption>
+            The ten AGE-PRO disks in Lupus, each seen in dust continuum and three CO isotopologue lines. From Deng et
+            al. 2025 (AGE-PRO III).
+          </figcaption>
+        </figure>
+
+        <div class="chapter__text" data-reveal>
+          <p>
+            Then comes the modeling. From models that include grain-surface chemistry, we estimated the gas mass of
+            every Lupus disk and compared it with the literature. The new masses agree with the independent AGE-PRO
+            measurements of Trapman et al. (2025), and for most disks they are far higher than earlier estimates —
+            raising gas-to-dust ratios toward the interstellar value of 100.
+          </p>
+        </div>
+
+        <figure class="figure-wide" data-reveal>
+          <div class="figure-wide__panel">
+            <Image
+              src={ageProMgas}
+              alt="Gas masses (top) and gas-to-dust ratios (bottom) of the ten Lupus disks ordered by dust mass. Orange estimates based on Ruaud et al. 2022 agree with the blue Trapman et al. 2025 values and are mostly higher than the gray Miotello et al. 2017 values."
+              width={2308}
+            />
+          </div>
+          <figcaption>
+            Gas masses (top) and gas-to-dust ratios (bottom) of the ten Lupus disks, in order of increasing dust mass.
+            Orange: our estimates, based on the models of Ruaud et al. (2022). Blue: AGE-PRO masses from Trapman et al.
+            (2025). Gray: earlier values from Miotello et al. (2017). From Deng et al. 2025 (AGE-PRO III).
+          </figcaption>
+        </figure>
+
+        <div class="chapter__text" data-reveal>
+          <p>
+            Together, the AGE-PRO results show that gas disperses quickly while disks are young and more slowly as
+            they age, and that the gas-to-dust ratio is more uniform across disks than expected.
+          </p>
+          <p class="links-inline">
+            <a class="link-arrow" href={links.ageProNews} target="_blank" rel="noopener">Read the news story</a>
+            <a class="link-arrow" href={links.agePro3} target="_blank" rel="noopener">AGE-PRO III paper</a>
+            <a class="link-arrow" href={links.agePro} target="_blank" rel="noopener">AGE-PRO website</a>
+          </p>
+        </div>
+
+        <div class="chapter__text" data-reveal>
+          <p>
+            Beyond AGE-PRO, I am a co-I and data delegee on the ALMA Large Program <strong>DMOST</strong>, which
+            targets disks around very-low-mass stars — the most common stars in the Milky Way — and I am involved in many
+            other ALMA and JWST programs that bring the views of gas, dust, and ice together.
+          </p>
+        </div>
+
+        <div class="chapter__text" data-reveal>
+          <p>
+            To measure disk masses across whole populations, we built <strong>DiskMINT-GARDEN</strong>, a
+            machine-learning module trained on a large grid of DiskMINT models. From the dust continuum and the
+            C<sup>18</sup>O line alone, it infers the gas mass, dust mass, and size of a disk without running a new model for each one. Applied to
+            34 disks with archival ALMA data, from AGE-PRO and many other programs, its gas masses agree with
+            independent dynamical and HD-based measurements.
+          </p>
+          <p>
+            The result: more than half of these disks, 18 of 34, hold at least 0.01 M<sub>☉</sub> of gas — the minimum
+            mass of the solar nebula from which our own planets formed. Many young disks do have enough material to
+            build a planetary system like ours.
+          </p>
+          <p class="links-inline">
+            <a class="link-arrow" href="https://ui.adsabs.harvard.edu/abs/2026arXiv260626332D/abstract" target="_blank" rel="noopener">DiskMINT-GARDEN paper</a>
+            <a class="link-arrow" href="/#software">See DiskMINT-GARDEN</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Story 3: beyond bulk disk mass -->
+      <div class="chapter chapter--stacked" id="disk-structure">
+        <div class="chapter__text" data-reveal>
+          <p class="chapter__num">03 — Beyond bulk disk mass</p>
+          <h2 class="chapter__title">Where the mass is, not just how much.</h2>
+          <p>
+            A single number for the disk mass is only the start. Because DiskMINT predicts full images, we fit not just
+            the total line flux but how the emission changes with radius. For IM Lup, one structured model, with a gas
+            mass of 2.8×10<sup>−2</sup> M<sub>☉</sub>, reproduces the spectral energy distribution, the radial profiles
+            of both the dust continuum and the C<sup>18</sup>O emission out to about 400 au, and the shape of the
+            C<sup>18</sup>O line.
+          </p>
+          <p>
+            Fitting the radial profiles lets us infer the disk’s <strong>surface density</strong>: how gas and dust
+            are spread from the inner disk to the outer edge. That distribution sets where there is enough material to
+            build planets and how quickly they can grow, shows how the gas-to-dust ratio changes across the disk as
+            solids drift and grow, and records how the disk has evolved — the radial shape is what distinguishes
+            different ways disks lose their mass.
+          </p>
+        </div>
+        <figure class="figure-wide figure-tall" data-reveal>
+          <div class="figure-wide__panel">
+            <Image
+              src={imLupModelB}
+              alt="The structured DiskMINT model of IM Lup compared with observations: the spectral energy distribution, the radial profiles of the 240 GHz dust continuum and of C18O 2–1 emission, and the C18O 2–1 spectrum. The model curves follow the observations closely in every panel."
+              width={1240}
+            />
+          </div>
+          <figcaption>
+            The structured model of IM Lup (blue) against the observations (white). From top: the spectral energy
+            distribution; the radial profiles of the 240 GHz dust continuum and of C<sup>18</sup>O 2–1 emission;
+            and the C<sup>18</sup>O 2–1 spectrum. Grey bands show the observational uncertainties. From <a href={papers.diskmint2025} target="_blank" rel="noopener">Deng et al. 2025</a>.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Story 4: gas to ice -->
+      <div class="chapter chapter--stacked" id="gas-to-ice">
+        <div class="chapter__text" data-reveal>
+          <p class="chapter__num">04 — What’s next, at the SETI Institute</p>
+          <h2 class="chapter__title">Following planet-building material from gas to ice.</h2>
+          <p class="project-title">
+            <span>Frank Drake Fellowship project</span>
+            {drakeProject}
+          </p>
+          <p>
+            JWST has revealed that ices in planet-forming disks are mixtures of CO, CO<sub>2</sub>, and
+            H<sub>2</sub>O — not the neatly separated layers classical models predicted. In my Frank Drake Fellowship, we are
+            extending DiskMINT into a single self-consistent framework that follows planet-building material from
+            molecular gas to icy solids, and combines ALMA’s view of the gas with JWST’s view of the ice. Physics- and
+            chemistry-based models, paired with AI and machine-learning tools, make it possible to fit these models to
+            whole samples of disks.
+          </p>
+          <p>
+            The goal: to measure the volatile inventories that end up in planetesimals, comets, and planets — the raw
+            ingredients for planetary atmospheres, surface oceans, and potentially habitable worlds — and to learn why
+            planetary systems turn out so diverse.
+          </p>
+        </div>
+        <DrakeSketch />
+      </div>
+
+      <!-- Publications, awards, talks -->
+      <div class="chapter chapter--stacked" id="publications">
+        <div class="chapter__text" data-reveal>
+          <p class="chapter__num">Publications</p>
+          <h2 class="chapter__title">30 papers and counting.</h2>
+          <p>See my full publication list on NASA ADS, or follow new work on Google Scholar.</p>
+          <div class="button-row">
+            <a class="btn btn--primary" href={links.ads} target="_blank" rel="noopener">Full publication list (ADS)</a>
+            <a class="btn btn--ghost" href={links.scholar} target="_blank" rel="noopener">Google Scholar</a>
+            <a class="btn btn--ghost" href="/cv.pdf">CV</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter chapter--stacked" id="talks">
+        <div class="chapter__text" data-reveal>
+          <p class="chapter__num">Talks</p>
+          <h2 class="chapter__title">Watch a talk.</h2>
+        </div>
+        <div class="videos">
+          {
+            videos.map((v, i) => (
+              <a
+                class="video"
+                href={`https://www.youtube.com/watch?v=${v.id}`}
+                target="_blank"
+                rel="noopener"
+                data-reveal
+                style={`--reveal-delay: ${i * 0.1}s`}>
+                <span class="video__thumb">
+                  <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+                  <span class="video__play" aria-hidden="true" />
+                </span>
+                <span class="video__event">{v.event}</span>
+                <span class="video__title">{v.title}</span>
+              </a>
+            ))
+          }
+        </div>
+
+        <div class="recognition">
+          <div data-reveal>
+            <p class="eyebrow">Selected invited talks</p>
+            <ul class="talks">{talks.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <div data-reveal style="--reveal-delay: 0.1s">
+            <p class="eyebrow">Origins Seminars</p>
+            <p class="muted">
+              Since 2024 I have organized the Origins Seminars. Recordings of the talks are on YouTube.
+            </p>
+            <a class="link-arrow" href={links.originsSeminars} target="_blank" rel="noopener">Watch the seminars</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter chapter--stacked" id="awards">
+        <div data-reveal>
+          <p class="eyebrow">Selected awards</p>
+          <ul class="awards">
+            {
+              awards.map((a) => (
+                <li>
+                  <span class="awards__name">{a.name}</span>
+                  <span class="awards__meta">{a.where} · {a.year}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .links-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+  }
+
+  .figure-wide {
+    margin: 0;
+  }
+
+  /* Case studies under the missing-mass story */
+  .cases {
+    display: grid;
+    gap: clamp(3rem, 6vw, 4.5rem);
+    padding-bottom: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .case {
+    color: var(--text-muted);
+    font-size: 1.0625rem;
+  }
+
+  .case > p {
+    margin: 0 0 1.75rem;
+  }
+
+  /* Dust + CO isotopologue images of each disk */
+  .obs {
+    margin: 0 0 1.5rem;
+  }
+
+  .obs__row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+  }
+
+  .obs__panel {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .obs__panel :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .obs__label {
+    position: absolute;
+    z-index: 1;
+    left: 0.5rem;
+    top: 0.4rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.75);
+    line-height: 1.3;
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  /* dashed box: the field of view of the dust panel */
+  .obs__box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--box);
+    height: var(--box);
+    transform: translate(-50%, -50%);
+    border: 1.5px dashed rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+  }
+
+  .obs figcaption {
+    color: var(--text-faint);
+    font-size: 0.875rem;
+    margin-top: 0.75rem;
+  }
+
+  .case__label {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--accent);
+    margin: 0 0 0.5rem !important;
+  }
+
+  .case__title {
+    color: var(--text);
+    font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+  }
+
+  .figure-wide figcaption a {
+    color: inherit;
+  }
+
+  /* Figures are recoloured for the black page (see the *-dark.png assets), so no panel behind them. */
+  .figure-wide__panel {
+    margin-block: 1rem;
+  }
+
+  /* tall multi-panel figures: keep them readable without filling the screen */
+  .figure-tall {
+    max-width: 620px;
+    margin-inline: auto;
+    margin-bottom: 2rem;
+  }
+
+  .figure-wide__panel :global(img) {
+    width: 100%;
+  }
+
+  .figure-wide figcaption {
+    color: var(--text-faint);
+    font-size: 0.9375rem;
+    margin-top: 1rem;
+  }
+
+  /* Videos */
+  .videos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .video {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .video__thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    margin-bottom: 0.5rem;
+  }
+
+  .video__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .video:hover .video__thumb img {
+    transform: scale(1.04);
+  }
+
+  .video__play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+  }
+
+  .video__play::after {
+    content: "";
+    position: absolute;
+    left: 26px;
+    top: 20px;
+    border-style: solid;
+    border-width: 12px 0 12px 20px;
+    border-color: transparent transparent transparent #fff;
+  }
+
+  .video__event {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--accent);
+  }
+
+  .video__title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  /* Talks, seminars, awards */
+  .recognition {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .muted {
+    color: var(--text-muted);
+    margin: 0 0 1rem;
+  }
+
+  .awards,
+  .talks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .awards {
+    max-width: 640px;
+  }
+
+  .awards li {
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .awards__name {
+    font-weight: 600;
+  }
+
+  .awards__meta {
+    color: var(--text-faint);
+    font-size: 0.875rem;
+  }
+
+  .talks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .talks li {
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 760px) {
+    .videos,
+    .recognition {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

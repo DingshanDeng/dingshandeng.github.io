@@ -1,0 +1,94 @@
+---
+// "What we expect" (artist's impression) next to "What we observe" (ALMA image).
+import { Image } from 'astro:assets';
+import artwork from '../assets/research/eso1436f-disk.jpg';
+import v1094sco from '../assets/research/v1094sco-alma.png';
+import { links } from '../data/research';
+---
+
+<div class="pair">
+  <figure class="pair__item" data-reveal>
+    <p class="pair__label">What we expect</p>
+    <Image
+      src={artwork}
+      alt="Artist’s impression of a young star surrounded by a glowing disk of gas and dust, with rings and gaps where planets may be forming"
+      width={800}
+    />
+    <figcaption>
+      An artist’s impression of a planet-forming disk: a young star wrapped in gas and dust, with rings and gaps
+      carved as planets grow. <span class="credit">Credit: ESO/L. Calçada (CC BY 4.0)</span>
+    </figcaption>
+  </figure>
+
+  <figure class="pair__item" data-reveal style="--reveal-delay: 0.12s">
+    <p class="pair__label">What we observe</p>
+    <Image
+      src={v1094sco}
+      alt="ALMA image of dust emission from the disk around the young star V1094 Sco: a bright center surrounded by faint rings"
+      width={800}
+    />
+    <figcaption>
+      <strong>V1094 Sco:</strong> dust emission from a real planet-forming disk, seen by ALMA at 234 GHz in the
+      AGE-PRO survey, with rings like those in the painting.
+      <span class="credit">Credit: <a href={links.agePro3} target="_blank" rel="noopener">Deng et al. 2025</a></span>
+    </figcaption>
+  </figure>
+</div>
+
+<style>
+  .pair {
+    display: grid;
+    max-width: 880px;
+    margin-inline: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1rem, 3vw, 2rem);
+    margin-block: 0 clamp(3rem, 7vw, 5rem);
+  }
+
+  .pair__item {
+    margin: 0;
+  }
+
+  .pair__label {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--accent);
+    margin: 0 0 0.75rem;
+  }
+
+  .pair__item :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+  }
+
+  .pair figcaption {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    margin-top: 0.9rem;
+  }
+
+  .pair figcaption strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .credit {
+    display: block;
+    color: var(--text-faint);
+    font-size: 0.8125rem;
+    margin-top: 0.35rem;
+  }
+
+  .credit a {
+    color: inherit;
+  }
+
+  @media (max-width: 700px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

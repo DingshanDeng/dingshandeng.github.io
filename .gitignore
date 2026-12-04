@@ -2,15 +2,7 @@
 .DS_Store
 **/.DS_Store
 
-# Jekyll build output
-_site/
-.jekyll-cache/
-.jekyll-metadata
-.sass-cache/
-
-# Bundler
-.bundle/
-vendor/
-
-# Ruby
-Gemfile.lock
+# Astro / Node
+node_modules/
+dist/
+.astro/

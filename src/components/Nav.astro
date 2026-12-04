@@ -1,0 +1,89 @@
+---
+// Same order as the sections on the home page.
+const links = [
+  { label: 'About', href: '/#about' },
+  { label: 'Research', href: '/#research' },
+  { label: 'Software', href: '/#software' },
+  { label: 'Photography', href: '/#photography' },
+];
+---
+
+<header class="nav">
+  <nav class="nav__inner container" aria-label="Main">
+    <a class="nav__brand" href="/">Dingshan Deng</a>
+    <ul class="nav__links">
+      {links.map((link) => (
+        <li><a href={link.href}>{link.label}</a></li>
+      ))}
+    </ul>
+    <a class="nav__cv" href="/cv.pdf">CV</a>
+  </nav>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 52px;
+  }
+
+  .nav__brand {
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    margin-right: auto;
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav__links a,
+  .nav__cv {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav__links a:hover,
+  .nav__cv:hover {
+    color: var(--text);
+  }
+
+  .nav__cv {
+    padding: 0.3rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  @media (max-width: 640px) {
+    .nav__inner {
+      gap: 1rem;
+    }
+
+    .nav__links {
+      gap: 1rem;
+    }
+
+    .nav__links li:first-child {
+      display: none; /* keep Research, Software, Photography on small screens */
+    }
+  }
+</style>

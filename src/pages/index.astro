@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ResearchSection from '../components/ResearchSection.astro';
+import CodingSkills from '../components/CodingSkills.astro';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import { photos } from '../data/photos';
+import { email } from '../data/social';
+
+const projects = (await getCollection('software')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base>
+  <!-- 1. About me -->
+  <AboutSection />
+
+  <!-- 2. Research -->
+  <ResearchSection />
+
+  <!-- 3. Software -->
+  <section class="section section--raised" id="software">
+    <div class="container">
+      <header class="section-intro" data-reveal>
+        <p class="eyebrow">Software</p>
+        <h2 class="headline">Open-source tools for <span class="gradient-text nowrap">planet-forming</span> <span class="gradient-text">disks.</span></h2>
+        <p class="lede">
+          From physics-based models, to machine-learning inference, to an AI agent that knows the code inside out.
+        </p>
+      </header>
+      {projects.map((project) => <ProjectShowcase project={project} />)}
+      <CodingSkills />
+    </div>
+  </section>
+
+  <!-- 4. Photography -->
+  <section class="section" id="photography">
+    <div class="container">
+      <header class="section-intro" data-reveal>
+        <p class="eyebrow">Photography</p>
+        <h2 class="headline">Birds, deserts,<br />and <span class="gradient-text">dark skies.</span></h2>
+        <p class="lede">Hiking, birding, and stargazing — a few favorites from the field.</p>
+      </header>
+      <PhotoGallery limit={9} />
+      {
+        photos.length > 9 && (
+          <p class="more" data-reveal>
+            <a class="link-arrow" href="/photography/">See the full gallery</a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section section--raised contact" id="contact">
+    <div class="container" data-reveal>
+      <p class="eyebrow">Contact</p>
+      <h2 class="display">Let’s talk.</h2>
+      <a class="contact__email gradient-text" href={`mailto:${email}`}>{email}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .more {
+    text-align: center;
+    margin: 3rem 0 0;
+  }
+
+  .contact {
+    text-align: center;
+  }
+
+  .contact__email {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: clamp(1.5rem, 4vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+</style>

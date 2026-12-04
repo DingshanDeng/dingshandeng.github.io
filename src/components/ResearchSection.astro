@@ -1,0 +1,132 @@
+---
+// Home-page research overview. The full stories live on /research/.
+import ExpectObserve from './ExpectObserve.astro';
+import DrakeSketch from './DrakeSketch.astro';
+import { links, stats, drakeProject } from '../data/research';
+---
+
+<section class="section" id="research">
+  <div class="container">
+    <header class="section-intro" data-reveal>
+      <p class="eyebrow">Research</p>
+      <h2 class="headline">How do planets and their <span class="gradient-text">building materials</span> originate?</h2>
+      <p class="lede">
+        We follow the gas, dust, and ice in the disks where planets are born — from raw telescope observations to
+        complex computational simulations.
+      </p>
+    </header>
+
+    <ExpectObserve />
+
+    <!-- Story 1 -->
+    <div class="chapter">
+      <div class="chapter__text" data-reveal>
+        <p class="chapter__num">01 — Disk masses</p>
+        <h3 class="chapter__title">Solving the missing-mass problem.</h3>
+        <p>
+          For years, CO-based measurements made planet-forming disks look too light to build planets. With <strong>DiskMINT</strong>, a self-consistent thermochemical model,
+          we showed that a single CO isotopologue
+          line recovers gas masses that agree with independent dynamical measurements.
+        </p>
+        <a class="link-arrow" href="/research/#missing-mass">Read the full story</a>
+      </div>
+      <div class="chapter__stat" data-reveal style="--reveal-delay: 0.15s">
+        <p class="chapter__big gradient-text">~100×</p>
+        <p class="chapter__caption">Gas masses up to ~100× higher than earlier CO-based estimates.</p>
+      </div>
+    </div>
+
+    <!-- Story 2 -->
+    <div class="chapter chapter--stacked">
+      <div class="chapter__text" data-reveal>
+        <p class="chapter__num">02 — Surveys</p>
+        <h3 class="chapter__title">From single disks to whole populations.</h3>
+        <p>
+          The ALMA Large Program <strong>AGE-PRO</strong> traced, for the first time, how the gas in planet-forming
+          disks evolves over a few million years. I led the data reduction and modeling of the ten disks in the Lupus star-forming
+          region. I am also part of the ALMA Large Program <strong>DMOST</strong> and many other ALMA and JWST
+          programs.
+        </p>
+        <a class="link-arrow" href="/research/#age-pro">Read the full story</a>
+      </div>
+    </div>
+
+    <!-- Story 3 -->
+    <div class="chapter chapter--stacked">
+      <div class="chapter__text" data-reveal>
+        <p class="chapter__num">03 — Beyond bulk disk mass</p>
+        <h3 class="chapter__title">Where the mass is, not just how much.</h3>
+        <p>
+          By fitting how dust and gas emission change with radius, our models infer a disk’s <strong>surface density</strong> —
+          where the planet-building material sits, how the gas-to-dust ratio changes across the disk, and how the disk
+          has evolved.
+        </p>
+        <a class="link-arrow" href="/research/#disk-structure">Read the full story</a>
+      </div>
+    </div>
+
+    <!-- Story 4 -->
+    <div class="chapter chapter--stacked">
+      <div class="chapter__text" data-reveal>
+        <p class="chapter__num">04 — What’s next, at the SETI Institute</p>
+        <h3 class="chapter__title">Following planet-building material from gas to ice.</h3>
+        <p class="project-title">
+          <span>Frank Drake Fellowship project</span>
+          {drakeProject}
+        </p>
+        <p>
+          JWST shows that ices in disks are mixtures of CO, CO<sub>2</sub>, and H<sub>2</sub>O. We are building one
+          self-consistent model that follows planet-building material from molecular gas to icy solids, to measure
+          what is available to forming planets.
+        </p>
+        <a class="link-arrow" href="/research/#gas-to-ice">Read the full story</a>
+      </div>
+      <DrakeSketch />
+    </div>
+
+    <div class="research__footer" data-reveal>
+      <p class="research__numbers">
+        {
+          stats.map((s) => (
+            <span>
+              <strong>{s.value}</strong> {s.label}
+            </span>
+          ))
+        }
+      </p>
+      <div class="button-row">
+        <a class="btn btn--primary" href="/research/">Full research stories</a>
+        <a class="btn btn--ghost" href={links.ads} target="_blank" rel="noopener">Publications (ADS)</a>
+        <a class="btn btn--ghost" href={links.seti} target="_blank" rel="noopener">SETI Institute profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .research__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: clamp(2.5rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .research__numbers {
+    display: flex;
+    gap: 1.75rem;
+    margin: 0;
+    color: var(--text-faint);
+    font-size: 0.9375rem;
+  }
+
+  .research__numbers strong {
+    color: var(--text);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-right: 0.15rem;
+  }
+</style>
