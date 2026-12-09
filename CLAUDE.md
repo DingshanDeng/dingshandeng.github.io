@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-The `redesign` branch is a new personal website for Dingshan Deng (Frank Drake Fellow at the SETI Institute), built with [Astro](https://astro.build) (v7). It is a dark, Apple-inspired site that leads with **research**, followed by **software** and **photography**. `structure/structure.md` is the owner's spec for the site layout and content; check it before restructuring. The `main` branch still holds the Jekyll academic site that is live at https://dingshandeng.github.io.
+This is the personal website of Dingshan Deng (Frank Drake Fellow at the SETI Institute), built with [Astro](https://astro.build) (v7). It is a dark, Apple-inspired site that leads with **research**, followed by **software** and **photography**. `structure/structure.md` is the owner's spec for the site layout and content; check it before restructuring. It is live at https://dingshandeng.github.io. The previous Jekyll site is kept on the `legacy-jekyll` branch (tag `jekyll-final`); `git push --force origin legacy-jekyll:main` would put it back live.
 
 ## Local Development
 
@@ -18,7 +18,7 @@ npm run build        # production build into dist/
 npm run preview      # serve dist/ locally
 ```
 
-`.github/workflows/pages.yml` builds with `withastro/action` and deploys to GitHub Pages **only on pushes to `main`**, so work on this branch never changes the live site. Merging into `main` replaces the Jekyll site.
+`.github/workflows/pages.yml` builds with `withastro/action` and deploys to GitHub Pages **on every push to `main`**, so treat a push to `main` as publishing. Work on another branch and merge when ready if a change should not go live straight away.
 
 ## Site Architecture
 
