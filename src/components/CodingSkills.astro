@@ -1,0 +1,187 @@
+---
+// Coding skills, shown at the end of the Software section on the home page.
+// From the "Research Software and AI/ML Systems" section of the CV.
+import { email } from '../data/social';
+const languages = ['Python', 'Fortran', 'C', 'MATLAB', 'IDL'];
+
+const areas = [
+  {
+    title: 'AI / ML & scientific computing',
+    items: [
+      'Machine-learning inference',
+      'Numerical modeling',
+      'Model-grid generation',
+      'Statistical model comparison',
+      'Uncertainty quantification',
+    ],
+  },
+  {
+    title: 'HPC & cloud',
+    items: ['Parallel computing', 'HPC workflows', 'Google Cloud'],
+  },
+  {
+    title: 'Data analysis & automation',
+    items: [
+      'ALMA interferometric calibration, imaging, and line modeling',
+      'Automated data pipelines',
+      'CASA · CARTA · TOPCAT',
+    ],
+  },
+  {
+    title: 'Research software',
+    items: ['Open-source package development', 'Git / GitHub', 'LaTeX'],
+  },
+];
+---
+
+<div class="coding" id="coding">
+  <header class="section-intro" data-reveal>
+    <p class="eyebrow">Coding</p>
+    <h2 class="headline">From raw telescope data<br />to <span class="gradient-text">physical answers.</span></h2>
+    <p class="lede">
+      Behind the tools above is the whole stack: physics engines in Fortran, inference and pipelines in Python,
+      machine-learning emulators trained on model grids, and AI-agent tooling that makes it all easier to use.
+    </p>
+  </header>
+
+  <div class="bento">
+    <article class="bento__card bento__card--languages" data-reveal>
+      <p class="bento__label">Languages</p>
+      <ul class="languages">
+        {languages.map((lang, i) => <li style={`--i: ${i}`}>{lang}</li>)}
+      </ul>
+    </article>
+
+    {
+      areas.map((area, i) => (
+        <article class="bento__card" data-reveal style={`--reveal-delay: ${0.08 * (i + 1)}s`}>
+          <p class="bento__label">{area.title}</p>
+          <ul class="bento__list">
+            {area.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+
+    <article class="bento__card bento__card--highlight" data-reveal style="--reveal-delay: 0.4s">
+      <p class="bento__big gradient-text">Let’s build.</p>
+      <p class="bento__caption">
+        I’m always happy to collaborate on interesting projects — in science, software, or AI tools for research.
+      </p>
+      <a class="btn btn--primary" href={`mailto:${email}`}>Get in touch</a>
+    </article>
+  </div>
+</div>
+
+<style>
+  .coding {
+    padding-top: clamp(4rem, 10vw, 8rem);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 64px;
+  }
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .bento__card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .bento__card--languages {
+    grid-column: span 2;
+  }
+
+  .bento__card--highlight {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 2rem;
+  }
+
+  .bento__card--highlight .bento__caption {
+    flex: 1 1 320px;
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .bento__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin: 0 0 1.25rem;
+  }
+
+  .languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .languages li {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .languages li:first-child {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bento__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+    color: var(--text);
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .bento__big {
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .bento__caption {
+    color: var(--text-muted);
+    margin: 0.75rem 0 1.25rem;
+  }
+
+  @media (max-width: 960px) {
+    .bento {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bento {
+      grid-template-columns: 1fr;
+    }
+
+    .bento__card--languages {
+      grid-column: auto;
+    }
+  }
+</style>

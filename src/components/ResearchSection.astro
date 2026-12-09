@@ -1,0 +1,200 @@
+---
+import ImLupScale from './ImLupScale.astro';
+// Home-page research overview. The full stories live on /research/.
+import ExpectObserve from './ExpectObserve.astro';
+import DrakeSketch from './DrakeSketch.astro';
+import { links, stats, drakeProject } from '../data/research';
+---
+
+<section class="section" id="research">
+  <div class="container">
+    <header class="section-intro" data-reveal>
+      <p class="eyebrow">Research</p>
+      <h2 class="headline">How do planets and their <span class="gradient-text">building materials</span> originate?</h2>
+      <p class="lede">
+        Raw observations from telescopes show us what these disks look like. Detailed computer simulations help us understand why. Together, they
+        give us answers about where planets and their building materials come from.
+      </p>
+    </header>
+
+    <ExpectObserve />
+
+    <p class="research-lead" data-reveal>
+      Putting what we see together with what we expect, here is what we have found so far, and where we are going next.
+    </p>
+
+    <!-- Part one: measuring disk masses (stories 01 to 03) -->
+    <div class="part" data-reveal>
+      <p class="part__num">Part one</p>
+      <p class="part__title">Weighing the birthplaces of planets</p>
+    </div>
+
+    <!-- Story 1 -->
+    <div class="chapter chapter--headed">
+      <header class="chapter__head" data-reveal>
+        <p class="chapter__num">01 — Measuring disk masses</p>
+        <h3 class="chapter__title">Finding the missing mass.</h3>
+      </header>
+      <div class="chapter__text" data-reveal>
+        <p>
+          How much gas and dust a disk holds decides how many planets it can build, and what kinds of planets they can
+          become. Most of a disk’s mass is gas. The most common molecule, hydrogen, is nearly invisible, so we trace the
+          gas with carbon monoxide (CO), the second most common, which today’s telescopes can observe.
+        </p>
+        <p>
+          For years, these CO measurements made disks look too light to build planets. Older models suggested that
+          disks around stars like the Sun did not have enough mass to form giant planets, and that almost none could
+          form a solar system like our own. This became known as the <strong>missing mass problem</strong>.
+        </p>
+        <p>
+          During my Ph.D., we built <a href="#diskmint"><strong>DiskMINT</strong></a>, a model that follows the physics and chemistry that
+          matter most for CO in disks. We first used it on the disk around RU Lup, then on IM Lup. Using a rare form of
+          CO called C<sup>18</sup>O, DiskMINT finds disk masses up to ~100× higher than earlier estimates, in agreement
+          with other independent measurements made in recent years.
+        </p>
+        <a class="link-arrow" href="/research/#missing-mass">Read the full story</a>
+      </div>
+      <div class="chapter__stat" data-reveal style="--reveal-delay: 0.15s">
+        <p class="chapter__big gradient-text">~100×</p>
+        <p class="chapter__caption">Gas masses up to ~100× higher than earlier estimates from CO.</p>
+      </div>
+    </div>
+
+    <!-- Story 2 -->
+    <div class="chapter chapter--headed">
+      <header class="chapter__head" data-reveal>
+        <p class="chapter__num">02 — From single disks to whole populations</p>
+        <h3 class="chapter__title">Many disks could build a solar system.</h3>
+      </header>
+      <div class="chapter__text" data-reveal>
+        <p>
+          One disk tells us about one planetary system. To learn how disks change over time, we need many disks at
+          different ages. The ALMA Large Program <a href={links.ageProAlma} target="_blank" rel="noopener"><strong>AGE-PRO</strong></a> (<a href={links.ageProData} target="_blank" rel="noopener">data archive</a>) observed 30 disks around stars like the Sun,
+          from about 1 to 6 million years old, and traced for the first time how their gas changes as they age. I led
+          the data processing and analysis of the ten disks in the Lupus region.
+        </p>
+        <p>
+          I am also part of the ALMA Large Program <a href={links.dmost} target="_blank" rel="noopener"><strong>DMOST</strong></a>, which studies disks around the smallest but most common stars,
+          and many other ALMA and JWST programs. With more and more data available, we built <a href="#diskmint-garden"><strong>DiskMINT-GARDEN</strong></a>,
+          which uses machine learning to measure the masses of many disks at once, so we can study whole populations.
+        </p>
+        <p>
+          Applied to the 34 disks with suitable data so far, it shows that more than half hold enough gas to build a solar
+          system like our own, where earlier estimates found almost none. Our solar system is not an outlier.
+        </p>
+        <a class="link-arrow" href="/research/#age-pro">Read the full story</a>
+      </div>
+      <div class="chapter__stat" data-reveal style="--reveal-delay: 0.15s">
+        <p class="chapter__big gradient-text">53%</p>
+        <p class="chapter__caption">
+          of the 34 disks we measured hold enough gas to build a solar system like our own. These are mostly large, massive, and bright disks, so the share among all disks is likely lower.
+        </p>
+      </div>
+    </div>
+
+    <!-- Story 3 -->
+    <div class="chapter chapter--headed">
+      <header class="chapter__head" data-reveal>
+        <p class="chapter__num">03 — Beyond bulk disk mass</p>
+        <h3 class="chapter__title">Where the mass is, not just how much.</h3>
+      </header>
+      <div class="chapter__text" data-reveal>
+        <p>
+          A single number for a disk’s mass is only the start. By matching how the light from dust and gas changes from
+          the center of a disk to its edge, our models show how the material is spread across the disk, known as its <strong>surface density</strong>.
+          This tells us where planets can form, how dust and gas separate over time, and how the disk has changed.
+        </p>
+        <p>
+          We applied this to IM Lup, one of the largest disks we know, even though it is only about a million years
+          old. We found that the dust in its outer disk is already drifting in toward the star, leaving the gas behind.
+          We also showed that the light from C<sup>18</sup>O alone can trace both how much gas a disk holds and where
+          it sits, so we can study smaller, fainter disks too.
+        </p>
+        <a class="link-arrow" href="/research/#disk-structure">Read the full story</a>
+      </div>
+      <ImLupScale />
+    </div>
+
+    <!-- Part two: what's next -->
+    <div class="part" data-reveal>
+      <p class="part__num">Part two</p>
+      <p class="part__title">What’s next, at the SETI Institute</p>
+    </div>
+
+    <!-- Story 4 -->
+    <div class="chapter chapter--stacked">
+      <div class="chapter__text" data-reveal>
+        <p class="chapter__num">Frank Drake Fellowship</p>
+        <h3 class="chapter__title">Following planet ingredients from gas to ice.</h3>
+        <p class="project-title">
+          <span>Frank Drake Fellowship project</span>
+          {drakeProject}
+        </p>
+        <p>
+          We built DiskMINT to measure how much gas a disk holds. Along the way, we found that we cannot ignore the
+          chemistry on the surfaces of icy dust grains, where much of the CO turns into CO<sub>2</sub> ice. Now JWST
+          opens a new window: it sees these ices directly, as dark absorption features in a disk’s light. Following
+          the gas into the ice is the natural next step, and we are growing DiskMINT to do it, to learn what
+          materials young planets start with.
+        </p>
+        <a class="link-arrow" href="/research/#gas-to-ice">Read the full story</a>
+      </div>
+      <DrakeSketch />
+    </div>
+
+    <div class="research__footer" data-reveal>
+      <p class="research__numbers">
+        {
+          stats.map((s) => (
+            <span>
+              <strong>{s.value}</strong> {s.label}
+            </span>
+          ))
+        }
+      </p>
+      <div class="button-row">
+        <a class="btn btn--primary" href="/research/">Full research stories</a>
+        <a class="btn btn--ghost" href={links.scix} target="_blank" rel="noopener">Publications (SciX)</a>
+        <a class="btn btn--ghost" href={links.seti} target="_blank" rel="noopener">SETI Institute profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* one-sentence opener between the image pair and the stories */
+  .research-lead {
+    color: var(--text);
+    font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    margin: clamp(3.5rem, 8vw, 5.5rem) 0 clamp(1rem, 3vw, 2rem);
+  }
+
+  .research__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: clamp(2.5rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .research__numbers {
+    display: flex;
+    gap: 1.75rem;
+    margin: 0;
+    color: var(--text-faint);
+    font-size: 0.9375rem;
+  }
+
+  .research__numbers strong {
+    color: var(--text);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-right: 0.15rem;
+  }
+</style>

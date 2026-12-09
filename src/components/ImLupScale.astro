@@ -1,0 +1,90 @@
+---
+// IM Lup dust image with the orbits of the giant planets and the Kuiper Belt's outer edge (50 au) drawn to the same scale, for the "Beyond bulk disk mass" story.
+// The panel is ±1.2" (render_obs.py) at 158.9 pc, so 560 px = 381 au. Every ring is projected like the disk:
+// inclination 47.5°, position angle 144.5° (Huang et al. 2018).
+import { Image } from 'astro:assets';
+import imLupAlma from '../assets/research/imlup-alma.png';
+---
+
+<figure class="chapter__figure scale-figure" data-reveal style="--reveal-delay: 0.15s">
+  <div class="scale-figure__panel">
+    <Image src={imLupAlma} alt="ALMA image of the dust in the IM Lup disk, with rings and spiral arms. At the center, the orbits of Jupiter, Saturn, Uranus, and Neptune and the edge of the Kuiper Belt are drawn at the same scale." width={560} />
+    <svg viewBox="0 0 560 560" aria-hidden="true">
+      <ellipse class="orbit" cx="280.8" cy="279.2" rx="7.6" ry="5.2" transform="rotate(126 280.8 279.2)" /><!-- Jupiter, 5.2 au -->
+      <ellipse class="orbit" cx="280.8" cy="279.2" rx="14.1" ry="9.5" transform="rotate(126 280.8 279.2)" /><!-- Saturn, 9.58 au -->
+      <ellipse class="orbit" cx="280.8" cy="279.2" rx="28.2" ry="19.0" transform="rotate(126 280.8 279.2)" /><!-- Uranus, 19.2 au -->
+      <ellipse class="orbit" cx="280.8" cy="279.2" rx="44.2" ry="29.8" transform="rotate(126 280.8 279.2)" /><!-- Neptune, 30.07 au -->
+      <ellipse class="belt" cx="280.8" cy="279.2" rx="73.4" ry="49.6" transform="rotate(126 280.8 279.2)" />
+      <defs>
+        <marker id="imlup-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" />
+        </marker>
+      </defs>
+      <!-- legend for the dashed ring (Kuiper Belt edge) -->
+      <line x1="150" y1="104" x2="244" y2="233" marker-end="url(#imlup-arrow)" />
+      <text x="28" y="62">Our solar system</text>
+      <text x="28" y="88" class="small">Dashed: edge of the Kuiper Belt</text>
+      <!-- legend for the dark rings (planet orbits), pointing at Neptune's orbit -->
+      <line x1="420" y1="452" x2="307" y2="299" marker-end="url(#imlup-arrow)" />
+      <text x="532" y="484" text-anchor="end">Planet orbits</text>
+      <text x="532" y="510" text-anchor="end" class="small">Jupiter, Saturn, Uranus, Neptune</text>
+    </svg>
+  </div>
+  <figcaption>
+    IM Lup, one of the largest disks we know, only about a million years old. Its dust, seen by ALMA (DSHARP, Andrews
+    et al. 2018). At the center, the thin dark rings are the orbits of Jupiter, Saturn, Uranus, and Neptune, and the dashed white ring is the edge of the Kuiper Belt, all at the same scale. The gas reaches even farther out.
+  </figcaption>
+</figure>
+
+<style>
+  .scale-figure__panel {
+    position: relative;
+  }
+
+  .scale-figure__panel svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  ellipse {
+    fill: none;
+    stroke: #fff;
+  }
+
+  .belt {
+    stroke-width: 2.5;
+    stroke-dasharray: 6 5;
+  }
+
+  /* the planets' orbits sit on the bright core, so they are drawn dark */
+  .orbit {
+    stroke: #000;
+    stroke-width: 1.6;
+    stroke-opacity: 0.8;
+  }
+
+  line {
+    stroke: #fff;
+    stroke-width: 1.5;
+  }
+
+  marker path {
+    fill: #fff;
+  }
+
+  text {
+    fill: #fff;
+    font-family: var(--font-sans, system-ui);
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  text.small {
+    font-size: 19px;
+    font-weight: 400;
+    fill: #e5e5ea;
+  }
+</style>
