@@ -38,7 +38,7 @@ npm run preview      # serve dist/ locally
 
 **Software project** — add `src/content/software/<slug>.md` (current order: DiskMINT, DiskMINT-GARDEN, DiskMINT-Nursery, ysoisochrone, DiskMELTS). Front matter is validated by `src/content.config.ts` (`title`, `eyebrow`, `tagline`, `order`, optional `image` path relative to the `.md` file, `imageStyle: figure | logo`, optional `prompts` for a terminal panel, `stats`, `links`). The Markdown body is the description.
 
-**Photos** — drop images into `src/assets/photography/gallery/`. They are sorted by filename and the filename becomes the alt text (`03-vermilion-flycatcher.jpg` → "Vermilion flycatcher"). Astro generates optimized thumbnails and a large WebP for the lightbox. Keep originals ≤ ~2500 px on the long edge to keep the repo small.
+**Photos** — drop images into `src/assets/photography/gallery/`. They are sorted by filename and the filename becomes the alt text (`03-vermilion-flycatcher.jpg` → "Vermilion flycatcher"). Astro generates optimized thumbnails and a large WebP for the lightbox. Keep originals ≤ ~2500 px on the long edge to keep the repo small. The current gallery was made by `../scripts/import_photos.py` (in the `personal_webpage` folder, outside this repo): it reads the exports in `~/Downloads/photos_exported/`, resizes to 2400 px, strips all metadata including GPS, adds Artist/Copyright, and names the files from its `PHOTOS` list (edit that list to rename or reorder, then re-run; it replaces the gallery's JPEGs).
 
 **CV** — replace `public/cv.pdf`; also update the numbers, awards, and talks in `src/data/research.ts` and the skills in `src/components/CodingSkills.astro`.
 
