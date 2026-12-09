@@ -1,13 +1,14 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import { photos } from '../data/photos';
-import { photoChannels } from '../data/social';
+import { email, photoChannels } from '../data/social';
 
 interface Props {
   limit?: number;
 }
 
 const { limit } = Astro.props;
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Request to use a photo')}`;
 // Each photo gets a grid-sized thumbnail (below) and a large version for the lightbox.
 const shown = await Promise.all(
   (limit ? photos.slice(0, limit) : photos).map(async (photo) => ({
@@ -49,7 +50,12 @@ const shown = await Promise.all(
 
 <dialog class="lightbox" aria-label="Photo viewer">
   <button class="lightbox__close" type="button" aria-label="Close">×</button>
-  <img class="lightbox__img" alt="" />
+  <figure class="lightbox__figure">
+    <img class="lightbox__img" alt="" />
+    <figcaption class="lightbox__credit">
+      © Dingshan Deng. To use this photo, please <a href={mailto}>contact me</a> first.
+    </figcaption>
+  </figure>
 </dialog>
 
 <script>
@@ -66,8 +72,10 @@ const shown = await Promise.all(
   });
 
   dialog?.addEventListener('click', (event) => {
-    // Close on backdrop click or the close button; not when clicking the photo.
-    if (event.target !== img) dialog.close();
+    // Close on backdrop click or the close button; not when clicking the photo or its credit line.
+    const target = event.target as Element;
+    if (target === img || target.closest('.lightbox__credit')) return;
+    dialog.close();
   });
 </script>
 
@@ -143,11 +151,31 @@ const shown = await Promise.all(
     backdrop-filter: blur(6px);
   }
 
+  .lightbox__figure {
+    margin: 0;
+  }
+
   .lightbox__img {
+    display: block;
     max-width: 94vw;
-    max-height: 90vh;
+    max-height: 86vh;
     width: auto;
+    margin: 0 auto;
     border-radius: 8px;
+  }
+
+  .lightbox__credit {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    text-align: center;
+    margin-top: 0.75rem;
+  }
+
+  .lightbox__credit a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
   }
 
   .lightbox__close {

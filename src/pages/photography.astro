@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PhotoGallery from '../components/PhotoGallery.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
 import { photoChannels } from '../data/social';
 ---
 
@@ -11,6 +12,8 @@ import { photoChannels } from '../data/social';
         <p class="eyebrow">Photography</p>
         <h1 class="display">Nature and life<br /><span class="gradient-text">on our planet.</span></h1>
       </header>
+
+      <PhotoCredit />
 
       <PhotoGallery />
 
@@ -25,11 +28,20 @@ import { photoChannels } from '../data/social';
           ))
         }
       </p>
+
+      <div class="credit-bottom">
+        <PhotoCredit />
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
+  .credit-bottom {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
   .channels {
     margin: 4rem 0 0;
     color: var(--text-muted);

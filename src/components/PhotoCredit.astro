@@ -1,0 +1,30 @@
+---
+// Copyright and permission line for the photo gallery (home Photography section and /photography/).
+import { email } from '../data/social';
+
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Request to use a photo')}`;
+---
+
+<p class="photo-credit" data-reveal>
+  All photographs © Dingshan Deng. To use one, please <a href={mailto}>contact me</a> first.
+</p>
+
+<style>
+  .photo-credit {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .photo-credit a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .photo-credit a:hover {
+    color: var(--accent);
+  }
+</style>

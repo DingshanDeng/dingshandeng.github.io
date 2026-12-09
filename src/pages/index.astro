@@ -5,6 +5,7 @@ import AboutSection from '../components/AboutSection.astro';
 import ResearchSection from '../components/ResearchSection.astro';
 import CodingSkills from '../components/CodingSkills.astro';
 import ProjectShowcase from '../components/ProjectShowcase.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
 import PhotoGallery from '../components/PhotoGallery.astro';
 import { photos } from '../data/photos';
 import { email } from '../data/social';
@@ -41,6 +42,7 @@ const projects = (await getCollection('software')).sort((a, b) => a.data.order -
         <p class="eyebrow">Photography</p>
         <h2 class="headline">Nature and life<br />on <span class="gradient-text">our planet.</span></h2>
       </header>
+      <PhotoCredit />
       <PhotoGallery limit={9} />
       {
         photos.length > 9 && (
@@ -49,6 +51,9 @@ const projects = (await getCollection('software')).sort((a, b) => a.data.order -
           </p>
         )
       }
+      <div class="credit-bottom">
+        <PhotoCredit />
+      </div>
     </div>
   </section>
 
@@ -66,6 +71,11 @@ const projects = (await getCollection('software')).sort((a, b) => a.data.order -
   .more {
     text-align: center;
     margin: 3rem 0 0;
+  }
+
+  .credit-bottom {
+    margin-top: 2rem;
+    text-align: center;
   }
 
   .contact {
