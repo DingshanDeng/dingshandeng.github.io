@@ -16,7 +16,7 @@ links:
   - label: GitHub
     href: https://github.com/DingshanDeng/ysoisochrone
   - label: Paper (2025)
-    href: https://ui.adsabs.harvard.edu/abs/2025JOSS...10.7493D/abstract
+    href: https://scixplorer.org/abs/2025JOSS...10.7493D/abstract
 ---
 
 ysoisochrone estimates the masses and ages of young stellar objects from multiple pre-main-sequence evolutionary models, with Bayesian inference and a single consistent interface for model selection, interpolation, and plotting Hertzsprung–Russell diagrams.

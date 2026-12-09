@@ -2,19 +2,22 @@
 // Numbers, awards, and talks come from the CV — update them alongside public/cv.pdf.
 
 export const links = {
-  ads: 'https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0003-0777-7392&sort=date+desc',
+  scix: 'https://scixplorer.org/search?q=orcid%3A0000-0003-0777-7392&sort=date+desc',
   scholar: 'https://scholar.google.com/citations?hl=en&user=73UPeecAAAAJ',
   seti: 'https://www.seti.org/people/dingshan-deng/',
   agePro: 'https://agepro.das.uchile.cl',
+  ageProAlma: 'https://almascience.eso.org/alma-data/lp/age-pro',
+  ageProData: 'https://ke-coco-zhang.github.io/agepro-website/',
+  dmost: 'https://alma-dmost.github.io/',
   ageProNews: 'https://lpl.arizona.edu/news/spotlight/revealing-lives-planet-forming-disks',
-  agePro3: 'https://ui.adsabs.harvard.edu/abs/2025ApJ...989....3D/abstract',
+  agePro3: 'https://scixplorer.org/abs/2025ApJ...989....3D/abstract',
   originsSeminars: 'https://www.youtube.com/@originsseminarsandeostalks4264',
 };
 
 // DiskMINT papers cited on /research/.
 export const papers = {
-  diskmint2023: 'https://ui.adsabs.harvard.edu/abs/2023ApJ...954..165D/abstract',
-  diskmint2025: 'https://ui.adsabs.harvard.edu/abs/2025ApJ...995...98D/abstract',
+  diskmint2023: 'https://scixplorer.org/abs/2023ApJ...954..165D/abstract',
+  diskmint2025: 'https://scixplorer.org/abs/2025ApJ...995...98D/abstract',
 };
 
 export const stats = [

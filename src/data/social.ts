@@ -4,7 +4,7 @@ export const email = 'ddeng@seti.org';
 export const social = [
   { label: 'GitHub', href: 'https://github.com/DingshanDeng' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dingshandeng/' },
-  { label: 'ADS', href: 'https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0003-0777-7392&sort=date+desc' },
+  { label: 'SciX', href: 'https://scixplorer.org/search?q=orcid%3A0000-0003-0777-7392&sort=date+desc' },
   { label: 'Google Scholar', href: 'https://scholar.google.com/citations?hl=en&user=73UPeecAAAAJ' },
   { label: 'ORCID', href: 'https://orcid.org/0000-0003-0777-7392' },
   { label: 'SETI Institute', href: 'https://www.seti.org/people/dingshan-deng/' },

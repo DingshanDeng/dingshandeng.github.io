@@ -17,9 +17,9 @@ links:
   - label: GitHub
     href: https://github.com/DingshanDeng/DiskMINT
   - label: Paper (2023)
-    href: https://ui.adsabs.harvard.edu/abs/2023ApJ...954..165D/abstract
+    href: https://scixplorer.org/abs/2023ApJ...954..165D/abstract
   - label: Paper (2025)
-    href: https://ui.adsabs.harvard.edu/abs/2025ApJ...995...98D/abstract
+    href: https://scixplorer.org/abs/2025ApJ...995...98D/abstract
 ---
 
-DiskMINT builds thermochemical models of protoplanetary disks that stay physically consistent from start to finish: gas temperatures in equilibrium with the dust, vertical hydrostatic structure, and the key CO chemistry — selective photodissociation, freeze-out, and conversion of CO into CO<sub>2</sub> ice. It models a single disk in detail, or generates whole grids of models, to turn ALMA and JWST observations into the gas, dust, and ice available for planet formation.
+DiskMINT builds thermochemical models of protoplanetary disks that stay physically consistent from start to finish: gas temperatures in equilibrium with the dust, vertical hydrostatic structure, and the key CO chemistry — selective photodissociation, freeze-out, and grain-surface chemistry, where the conversion of CO into CO<sub>2</sub> ice is the key reaction. It models a single disk in detail, or generates whole grids of models, to turn ALMA and JWST observations into the gas, dust, and ice available for planet formation.

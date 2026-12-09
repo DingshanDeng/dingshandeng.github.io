@@ -37,7 +37,7 @@ const shown = await Promise.all(
   ) : (
     <div class="gallery-empty" data-reveal>
       <p class="gallery-empty__title">The gallery is on its way.</p>
-      <p class="gallery-empty__text">In the meantime, find my birds, night skies, and desert landscapes here:</p>
+      <p class="gallery-empty__text">In the meantime, find my photography works here:</p>
       <ul class="gallery-empty__links">
         {photoChannels.map((c) => (
           <li><a class="btn btn--ghost" href={c.href} target="_blank" rel="noopener">{c.label}</a></li>
